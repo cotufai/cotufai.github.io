@@ -98,8 +98,8 @@ a:hover { text-decoration-thickness: 2px; }
 .cabecera { border-bottom: 1px solid var(--outline-variant); background: var(--surface); }
 .cabecera .wrap { display: flex; flex-wrap: wrap; align-items: center; gap: 0.25rem 1.5rem; padding-block: 0.75rem; }
 .logo { display: inline-flex; align-items: center; margin-right: auto; padding-block: 0.25rem; }
-/* Logo con respaldo: la caja mide 112/166 del alto. A 3.75rem (60 px) la caja mide unos 40 px, el mínimo del kit. */
-.logo img { height: 3.75rem; width: auto; display: block; }
+/* Logo solo (sin respaldo): 2.25rem de alto, por encima del mínimo de 24 px del kit. */
+.logo img { height: 2.25rem; width: auto; display: block; }
 .nav { display: flex; flex-wrap: wrap; gap: 0 1rem; }
 .nav a { display: inline-flex; align-items: center; min-height: 2.75rem; padding-inline: 0.25rem; color: var(--on-surface); text-decoration: none; font-weight: 600; }
 .nav a:hover { color: var(--primary); text-decoration: underline; }
@@ -143,26 +143,55 @@ a:hover { text-decoration-thickness: 2px; }
 /* El «grano»: círculo de estado, nunca chispas ni estrellas */
 .tarjeta .grano { display: block; width: 0.75rem; height: 0.75rem; border-radius: 50%; background: var(--primary); margin-bottom: 1rem; }
 
-/* Qué usa internet */
-.dos-columnas { display: grid; gap: 1rem; margin-top: 2rem; }
-@media (min-width: 48rem) { .dos-columnas { grid-template-columns: 1fr 1fr; } }
-.lista { list-style: none; padding: 0; margin: 0; display: grid; gap: 0.75rem; }
-.lista li { padding-left: 1.75rem; position: relative; }
-.lista li::before { content: ""; position: absolute; left: 0; top: 0.5em; width: 0.625rem; height: 0.625rem; border-radius: 50%; background: var(--tertiary); }
-.lista.red li::before { background: transparent; border: 2px solid var(--outline); }
+/* Servicios: tarjeta con lista de tareas */
+.servicio h3 { font-size: 1.25rem; }
+.servicio .tareas { list-style: none; padding: 0; margin: 1rem 0 0; display: grid; gap: 0.5rem; }
+.servicio .tareas li { padding-left: 1.25rem; position: relative; }
+.servicio .tareas li::before { content: ""; position: absolute; left: 0; top: 0.6em; width: 0.5rem; height: 0.5rem; border-radius: 50%; background: var(--primary); }
+.canales { display: flex; flex-wrap: wrap; gap: 0.5rem; margin: 0.25rem 0 0; padding: 0; list-style: none; }
+.canales li { font: 600 0.8125rem/1.2 var(--f-texto); padding: 0.35rem 0.75rem; border-radius: 999px; background: var(--primary-container); color: var(--on-primary-container); }
 
-/* Apps: aún no hay ninguna publicada */
-.hueco { border: 2px dashed var(--outline); border-radius: var(--radio-m); padding: 1.5rem; max-width: 42rem; margin-top: 2rem; background: var(--container-lowest); }
-.hueco p:last-child { margin-bottom: 0; }
-.etiqueta { display: inline-block; font: 600 0.8125rem/1.2 var(--f-texto); padding: 0.35rem 0.75rem; border-radius: 999px;
-  background: var(--tertiary-container); color: var(--on-tertiary-container); margin-bottom: 1rem; }
+/* Cómo funciona: pasos numerados */
+.pasos { list-style: none; padding: 0; margin: 2rem 0 0; display: grid; gap: 1rem; counter-reset: paso; }
+@media (min-width: 48rem) { .pasos { grid-template-columns: repeat(4, 1fr); } }
+.pasos li { counter-increment: paso; background: var(--container-low); border: 1px solid var(--outline-variant); border-radius: var(--radio-m); padding: 1.5rem; }
+.pasos li::before { content: counter(paso); display: grid; place-items: center; width: 2.25rem; height: 2.25rem; border-radius: 50%;
+  background: var(--primary); color: var(--on-primary); font: 600 1rem/1 var(--f-titular); margin-bottom: 1rem; }
+.pasos h3 { margin-bottom: 0.5rem; }
+.pasos p { margin: 0; }
+
+/* Compromisos: lista con grano */
+.compromisos { list-style: none; padding: 0; margin: 2rem 0 0; display: grid; gap: 1rem; }
+@media (min-width: 48rem) { .compromisos { grid-template-columns: repeat(3, 1fr); } }
+.compromisos li { padding: 1.25rem 1.25rem 1.25rem 3rem; position: relative; border: 1px solid var(--outline-variant); border-radius: var(--radio-m); background: var(--container-lowest); }
+.compromisos li::before { content: ""; position: absolute; left: 1.25rem; top: 1.65rem; width: 0.75rem; height: 0.75rem; border-radius: 50%; background: var(--tertiary); }
+.compromisos h3 { margin-bottom: 0.35rem; }
+.compromisos p { margin: 0; }
+.etiqueta { display: inline-block; font: 600 0.8125rem/1.2 var(--f-texto); padding: 0.3rem 0.65rem; border-radius: 999px;
+  background: var(--tertiary-container); color: var(--on-tertiary-container); margin-left: 0.25rem; vertical-align: 0.15em; }
+
+/* Precio */
+.precio { margin-top: 1.5rem; padding: 1.5rem; border-radius: var(--radio-m); background: var(--primary-container); color: var(--on-primary-container); max-width: 42rem; }
+.precio p { margin: 0; }
+.precio strong { font: 600 1.25rem/1.3 var(--f-titular); display: block; margin-bottom: 0.35rem; }
+
+/* Contacto: bloque noche */
+.contacto { background: var(--noche); color: var(--niebla); }
+.contacto .wrap { padding-block: 3rem; }
+@media (min-width: 48rem) { .contacto .wrap { padding-block: 4.5rem; } }
+.contacto h2 { color: var(--niebla); }
+.contacto p { color: var(--sobre-noche-2); max-width: 40rem; }
+.contacto .boton { background: var(--azul-voltio); border-color: var(--azul-voltio); color: #FFFFFF; margin-top: 0.5rem; }
+.contacto a:not(.boton) { color: var(--azul-voltio-claro); }
+.contacto a:focus-visible { outline-color: var(--lima-grano); }
+.contacto .correo { margin-top: 1rem; font-size: 0.9375rem; }
 
 .pagina-simple { padding-block: 3rem 4rem; }
 
 /* Pie */
 .pie { background: var(--container-low); border-top: 1px solid var(--outline-variant); }
 .pie .wrap { padding-block: 2rem 2.5rem; display: grid; gap: 1.5rem; }
-@media (min-width: 40rem) { .pie .wrap { grid-template-columns: 1.4fr 1fr 1fr; } }
+@media (min-width: 40rem) { .pie .wrap { grid-template-columns: 1.6fr 1fr; } }
 .pie h2 { font: 600 0.9375rem/1.2 var(--f-titular); margin-bottom: 0.5rem; color: var(--on-surface-variant); letter-spacing: 0; }
 .pie ul { list-style: none; margin: 0; padding: 0; }
 .pie li a { display: inline-flex; align-items: center; min-height: 2.5rem; }
@@ -171,4 +200,14 @@ a:hover { text-decoration-thickness: 2px; }
 .pie .licencias { font-size: 0.875rem; color: var(--on-surface-variant); }
 
 @media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
-@media print { .cabecera, .pie, .saltar { display: none; } body { background: #fff; color: #000; } .hero { background: #fff; color: #000; } }
+@media print { .cabecera, .pie, .saltar { display: none; } body { background: #fff; color: #000; } .hero, .contacto { background: #fff; color: #000; } }
+
+/* Servicios: dos columnas en escritorio (cuatro columnas quedan demasiado estrechas para las listas) */
+.rejilla.servicios { grid-template-columns: 1fr; }
+@media (min-width: 48rem) { .rejilla.servicios { grid-template-columns: 1fr 1fr; } }
+
+/* Móvil: menú corto en una línea (los enlaces a secciones intermedias se ven al bajar) */
+@media (max-width: 47.99rem) {
+  .nav .solo-ancho { display: none; }
+  .hero .simbolo { width: 7rem; }
+}
